@@ -1,0 +1,25 @@
+{
+  "name": "platform-interview",
+  "version": "0.0.1",
+  "description": "Platform interview monorepo",
+  "private": true,
+  "workspaces": [
+    "projects/*"
+  ],
+  "scripts": {
+    "build": "./scripts/build-api.sh && npm start",
+    "start:docker": "docker compose up -d",
+    "start": "npm run start:docker",
+    "postinstall": "./scripts/build-api.sh --force"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "license": "UNLICENSED"
+}
+
