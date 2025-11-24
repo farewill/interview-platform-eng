@@ -19,7 +19,7 @@ type RootResponse = string;
 const getRootHandler = (_req: Request, res: Response<RootResponse>): void => {
   try {
     res.type('text/plain');
-    res.status(200).send(`hello world ${version}`);
+    res.status(200).send(`hello world! Version: ${version} Timestamp: ${new Date().toISOString()}`);
   } catch (error) {
     console.error('Error in GET / endpoint:', error);
     throw error; // Let error handler middleware catch it

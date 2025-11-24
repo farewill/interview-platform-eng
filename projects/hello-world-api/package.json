@@ -1,6 +1,6 @@
 {
   "name": "@platform/hello-world-api",
-  "version": "0.0.2",
+  "version": "0.0.1",
   "description": "Hello World API service",
   "main": "dist/server.js",
   "scripts": {

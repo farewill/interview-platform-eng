@@ -9,7 +9,8 @@
   "scripts": {
     "build": "./scripts/build-api.sh && npm start",
     "start:docker": "docker compose up -d",
-    "start": "npm run start:docker",
+    "start:infrastructure": "cd projects/infrastructure/ && terraform apply -var-file=env/localstack.tfvars",
+    "start": "npm run start:docker && sleep 3 && npm run start:infrastructure ",
     "postinstall": "./scripts/build-api.sh --force"
   },
   "engines": {
