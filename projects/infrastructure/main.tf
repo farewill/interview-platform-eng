@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.0"
 
   backend "pg" {
-    conn_str = "postgres://postgres:postgres@localhost:5432/hello_world_db?sslmode=disable"
+    conn_str = "postgres://postgres:postgres@localhost:5433/hello_world_db?sslmode=disable"
     schema_name = "terraform_remote_state"
   }
 

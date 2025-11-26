@@ -2,6 +2,10 @@
 
 A monorepo containing a simple REST API service deployed with Docker and managed via Terraform infrastructure. The project demonstrates a complete local development setup using LocalStack for AWS service emulation.
 
+**Note:** This project is designed for macOS and may or may not work on other operating systems.
+
+LocalStack allows us to emulate AWS services locally. The community edition is quite limited and some services are not enabled or they are just stubs that don't implement the full functionality.
+
 ## Overview
 
 This project consists of:
@@ -17,6 +21,56 @@ Before you begin, ensure you have the following installed:
 - **npm** >= 10.0.0
 - **Docker** and **Docker Compose** (for running services locally)
 - **Terraform** >= 1.0 (for infrastructure provisioning)
+
+### Node.js Version Management
+
+This project requires Node.js >= 20.0.0. We strongly recommend using nvm (Node Version Manager) for managing Node.js versions.
+
+This project includes a `.nvmrc` file that specifies the required Node.js version. When you navigate to the project directory, you can use `nvm use` to automatically switch to the correct version.
+
+Installation with nvm
+
+```bash
+# Install nvm using Homebrew
+brew install nvm
+
+# Reload your shell configuration
+source ~/.zshrc
+
+# Navigate to the project directory and use the version from .nvmrc
+cd /path/to/interview-platform-eng
+nvm install  # Installs the version specified in .nvmrc
+nvm use      # Switches to the version specified in .nvmrc
+
+# Verify installation
+node --version
+npm --version
+```
+
+### Terraform Version Management
+
+This project uses Terraform v1.12.2. We strongly recommend using tfenv for managing Terraform versions.
+
+This project includes a `.terraform-version` file that specifies the required Terraform version. When you navigate to the project directory, tfenv will automatically detect and use the correct version.
+
+Installation with tfenv
+
+```
+brew install tfenv
+
+# Navigate to the project directory
+cd /path/to/interview-platform-eng
+
+# Install the version specified in .terraform-version
+tfenv install
+
+# tfenv will automatically use the version from .terraform-version
+# Or manually switch with:
+tfenv use
+
+# Verify installation
+terraform version
+```
 
 ## Quick Start
 
@@ -40,7 +94,7 @@ Before you begin, ensure you have the following installed:
    - **API Gateway URL**: Check the Terraform output after `npm start` completes
    - **Direct API**: http://localhost:3000
    - **LocalStack Health**: http://localhost:4566/_localstack/health
-   - **PostgreSQL**: localhost:5432
+   - **PostgreSQL**: localhost:5433
 
 ## Available Scripts
 
@@ -90,11 +144,11 @@ AWS service emulator running on port 4566. Provides local AWS services including
 
 ### PostgreSQL
 
-Database service running on port 5432.
+Database service running on port 5433.
 
 **Connection Details:**
 - Host: localhost
-- Port: 5432
+- Port: 5433
 - Database: hello_world_db
 - User: postgres
 - Password: postgres
